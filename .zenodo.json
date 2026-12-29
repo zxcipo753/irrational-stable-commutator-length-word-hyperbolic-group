@@ -1,9 +1,9 @@
 {
-  "title": "Irrational Stable Commutator Length in a Torsion-Free Word-Hyperbolic Group",
+  "title": "Prescribing Algebraic Stable Commutator Length in Torsion-Free Word-Hyperbolic Groups",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,5 +14,12 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>We construct a torsion-free word-hyperbolic group G with an element g = z<sup>119</sup> in [G,G] whose stable commutator length is (14440 − √1640)/240. This disproves Calegari's conjecture in Kourovka Notebook Problem 18.40 and shows that piecewise rational linearity can fail on a rational line. A positive substitution produces conjugate words with an irrational limiting letter frequency. A quasimorphism bounds the cost of fillings away from that frequency, regardless of the order of the letters. Two cyclic amalgamations make the minimum depend on the frequency, and finite covers realize a sequence of fillings approaching it.</p><p>The accompanying verify.py checks the substitution and relator data, the algebraic identities and the covering formulas at finite depths.</p>"
+  "description": "<p>Every nonnegative real algebraic number occurs as the stable commutator length of an element of the commutator subgroup of a torsion-free word-hyperbolic group. For a positive target s we attain the least possible commutator length ⌈s + 1/2⌉ with at most 3d + 4 generators, where d = max{2, [ℚ(s) : ℚ]}. Every real algebraic number above 5/2 is both a value and an accumulation point in a single such group depending on the number. A quasimorphism controls deviations from the limiting letter frequencies of a substitution. Two integer weights per letter prescribe the value exactly. An eight-generator example answers Kourovka Problem 18.40 in the negative and admits an extremal quasimorphism with prescribed values on the attaching loops.</p>",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/irrational-stable-commutator-length-word-hyperbolic-group",
+      "scheme": "url",
+      "relation": "isSupplementTo"
+    }
+  ]
 }

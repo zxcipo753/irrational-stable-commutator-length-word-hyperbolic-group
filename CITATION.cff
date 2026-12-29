@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "To cite the construction and its finite verification, cite the article below."
 type: software
-title: "Irrational Stable Commutator Length in a Torsion-Free Word-Hyperbolic Group"
-version: "1.0.0"
+title: "Prescribing Algebraic Stable Commutator Length in Torsion-Free Word-Hyperbolic Groups"
+version: "1.1.0"
 date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/irrational-stable-commutator-length-word-hyperbolic-group"
 authors:
@@ -15,7 +15,7 @@ authors:
     orcid: "https://orcid.org/0009-0008-3096-1669"
 preferred-citation:
   type: article
-  title: "Irrational Stable Commutator Length in a Torsion-Free Word-Hyperbolic Group"
+  title: "Prescribing Algebraic Stable Commutator Length in Torsion-Free Word-Hyperbolic Groups"
   authors:
     - family-names: Peng
       given-names: Qian
