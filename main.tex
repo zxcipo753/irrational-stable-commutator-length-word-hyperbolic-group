@@ -1239,8 +1239,23 @@ The free-group values come from those formulas. The arguments for
 all fields, words and surfaces, the limiting equalities and the dual
 extension are proved in the text.
 
+\paragraph{Formalization.}
+The Lean~4 companion proves Lemma~\ref{lem:score} in full.
+The proofs of Theorems~\ref{thm:main} and~\ref{thm:acc},
+Propositions~\ref{prop:central} and~\ref{prop:criterion}, and
+Corollary~\ref{cor:quad} are partial. The weight construction starts
+from given substitution and matrix data. The lower bounds for the
+attached groups assume the required surface decompositions. The
+general construction of the data and the geometric properties of the
+final groups remain outside the formalization. The accumulation
+argument assumes the surgery and free-product formulas. For the
+eight-generator group the companion proves the upper bound and the
+irrationality of the proposed value. The equality depends on the two
+cuts, and the dual extension is not formalized. The finite checks
+in \texttt{verify.py} are separate.
+
 \paragraph{Author contributions and use of AI.}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \small

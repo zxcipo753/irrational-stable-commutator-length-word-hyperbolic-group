@@ -1,6 +1,8 @@
 # Prescribing Algebraic Stable Commutator Length in Torsion-Free Word-Hyperbolic Groups
 
-Qian Peng and Peiwei Wu · December 29, 2026 · v1.1.0
+Qian Peng and Peiwei Wu · December 29, 2026 · v1.1.1
+
+[Zenodo concept DOI for all versions](https://doi.org/10.5281/zenodo.25751962)
 
 [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Exact finite checks](verify.py) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS.txt)
 
@@ -30,7 +32,7 @@ Check the distributed files before rebuilding the PDF. The verifier uses only th
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
 python3 -B verify.py
-tectonic main.tex
+SOURCE_DATE_EPOCH=0 tectonic -X compile main.tex
 ~~~
 
 The bibliography is included in the source. The verifier also runs by itself. With the source alongside it, it compares five printed substitution words, five parameter rows and both large cubic weight rows against the computed or stored data.
@@ -44,6 +46,25 @@ The bibliography is included in the source. The verifier also runs by itself. Wi
 | Eight-generator group | All 55,611 pairs of signed cyclic starts in the ascending extension, integral homology, quadratic identities, dual coefficients and covering calculations at depths 1–64 |
 
 The paper proves the general existence, surface, group-theoretic, limiting and duality arguments. The script checks finite data and substitutions into cited formulas. It does not minimize genus over arbitrary surfaces or compute free-group stable commutator length independently.
+
+## Lean 4 companion (Stage 1)
+
+**One of six numbered results is fully formalized.** Lemma 2.1 gives a single homogeneous quasimorphism for all admissible tests. The other five results are partial.
+
+- In Theorem 1, the general weight construction starts with a substitution, spectral data and an integral matrix action. In the formal presentation count, $d$ is the alphabet size. Constructing those inputs with $d=\max\{2,[\mathbb Q(s):\mathbb Q]\}$ and realizing arbitrary finite lists remain open in Lean.
+- Theorem 2 takes a witness and the surgery and free-product formulas as inputs. The words, the endpoint calculation and the conditional limit are proved.
+- Proposition 3.1 assumes the mixed-boundary decomposition (`SplitMixed`). The length equalities in Proposition 4.1 also require the leaf decomposition (`SplitLeaves`). The formalization proves torsion-freeness of the ascending core. Word hyperbolicity and torsion-freeness of the final amalgams remain to be proved in Lean.
+- For Corollary 8.1, the upper bound and irrationality of the candidate number are proved. Equality requires `CentralCut` and `AmalgamCut`. The geometric, rational-line and dual conclusions remain open in Lean.
+
+Place the separate archive `Scl-lean4-stage1-v111.tar.gz` beside the manuscript. From that directory, use Python 3.12 or later and a fresh destination. The archive contains the bundle files at its root.
+
+~~~sh
+python3 -B -m tarfile --filter data -e Scl-lean4-stage1-v111.tar.gz Scl-lean4-stage1
+python3 -W error -B Scl-lean4-stage1/verify_bundle.py .
+python3 -W error -B Scl-lean4-stage1/scope_audit.py main.tex
+~~~
+
+These offline checks compare the distributed files, proof reports and manuscript against the recorded inputs for either v1.1.0 or v1.1.1. They do not run a proof kernel. See `Scl-lean4-stage1/SCOPE.md` and `verification.json` inside the bundle for the precise hypotheses and 16 outstanding prerequisites. The finite checks above are independent.
 
 ## Title history
 
