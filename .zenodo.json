@@ -1,0 +1,18 @@
+{
+  "title": "Irrational Stable Commutator Length in a Torsion-Free Word-Hyperbolic Group",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>We construct a torsion-free word-hyperbolic group G with an element g = z<sup>119</sup> in [G,G] whose stable commutator length is (14440 − √1640)/240. This disproves Calegari's conjecture in Kourovka Notebook Problem 18.40 and shows that piecewise rational linearity can fail on a rational line. A positive substitution produces conjugate words with an irrational limiting letter frequency. A quasimorphism bounds the cost of fillings away from that frequency, regardless of the order of the letters. Two cyclic amalgamations make the minimum depend on the frequency, and finite covers realize a sequence of fillings approaching it.</p><p>The accompanying verify.py checks the substitution and relator data, the algebraic identities and the covering formulas at finite depths.</p>"
+}

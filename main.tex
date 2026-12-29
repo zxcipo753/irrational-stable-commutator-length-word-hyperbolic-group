@@ -1,0 +1,842 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.22in,textheight=8.95in,centering,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Irrational Stable Commutator Length in a Torsion-Free Word-Hyperbolic Group},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Stable commutator length and Kourovka Notebook Problem 18.40},
+  pdfkeywords={stable commutator length, hyperbolic groups, quasimorphisms, substitutions}
+}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\scl}{scl}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\BH}{B_1^H}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{Irrational Stable Commutator Length in a\\
+Torsion-Free Word-Hyperbolic Group}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a torsion-free word-hyperbolic group in which an element of
+the commutator subgroup has stable commutator length
+$(14440-\sqrt{1640})/240$. This disproves Calegari's rationality
+conjecture and rules out piecewise rational linearity for the class.
+Iterating a substitution produces conjugate words with an irrational
+limiting letter frequency. A quasimorphism forces the same frequency
+in the limit of any asymptotically optimal sequence of fillings, even
+when cutting the surfaces reorders the letters. Two cyclic amalgamations
+make the value for a single element depend on this frequency.
+\end{abstract}
+
+\section{The rationality question and the construction}\label{sec:construction}
+
+For $g\in [G,G]$, let $\cl_G(g)$ be the least number of commutators
+$[x,y]=xyx^{-1}y^{-1}$ whose product is $g$. By subadditivity,
+\[
+  \scl_G(g)=\lim_{m\to\infty}\frac{\cl_G(g^m)}m
+           =\inf_{m\ge1}\frac{\cl_G(g^m)}m .
+\]
+In the \emph{Kourovka Notebook}, Problem~18.40 \cite[p.~131]{kourovka},
+Calegari conjectured that this limit is rational for every $g\in[G,G]$
+when $G$ is word-hyperbolic. His theorem for free groups \cite{free}
+gives a stronger conclusion on chains. Chen \cite[Introduction]{chen}
+discusses the question of extending it to hyperbolic groups.
+
+\begin{theorem}
+There is a torsion-free word-hyperbolic group $G$ with eight generators
+and four defining relators, one generator being $z$, such that
+\[
+  g=z^{119}\in [G,G]
+  \qquad\text{and}\qquad
+  \scl_G(z^{119})=\frac{14440-\sqrt{1640}}{240}.
+\]
+In particular, element rationality and the universal PQL assertion both
+fail for torsion-free word-hyperbolic groups.
+\end{theorem}
+
+Recall that $\BH(G)$ is the space of real group $1$-boundaries modulo
+the relations identifying conjugates and identifying $x^k$ with $kx$.
+A group is PQL if the stable commutator length seminorm on $\BH(G)$
+is piecewise rational linear on every finite-dimensional rational
+subspace \cite[Definitions~4.23 and~4.26]{scl}. The failure here occurs
+on the rational line spanned by $g$. The positive gap above zero in any
+fixed word-hyperbolic group \cite[Theorem~A]{gap} is compatible with
+this value. The full spectrum for word-hyperbolic groups and the
+rationality question for closed surface groups remain open. For
+non-filling curves on surfaces see \cite[Theorem~1.1]{surface}.
+
+\subsection{How a letter frequency enters the problem}\label{sec:idea}
+
+A surface over a group $J$ will mean a compact oriented surface mapped to
+a connected space with fundamental group $J$. We specify boundary loops
+up to oriented free homotopy. The presentation of a surface group with
+boundary shows that $\cl_J(y)\le h$ exactly when $y$ bounds a connected
+genus-$h$ surface with one boundary. We will also use surfaces with
+several boundary circles, for which the product of suitable conjugates
+of the boundary elements is a product of commutators.
+
+Let $F=F(a,b)$. Define $\phi\colon F\to F$ by $\phi(a)=A$ and
+$\phi(b)=B$, where the two positive words are
+\begingroup\small
+\begin{verbatim}
+A = abbbabaaabbaabaabababbaabbbbbbbaababaababbabaabbbababaaababaabbaabaaabbababababa
+B = bbababbbbabbbbbaabbaaababaaabaabbabbaabbabbbabaabaaaaaababbabbaaaaaabaabbbaaabbab
+\end{verbatim}
+\endgroup
+The presentation is given in stages, retaining all preceding relations.
+The factor $\langle z\rangle$ is infinite cyclic.
+\[
+\begin{aligned}
+ H&=\langle a,b,t\mid tat^{-1}=A,\ tbt^{-1}=B\rangle,\\
+ K&=H*\langle z\rangle,\qquad U=az,\quad V=bz,\\
+ G&=\langle K,p,q,r,s\mid U^{119}=[p,q],\ V^{120}=[r,s]\rangle .
+\end{aligned}
+\]
+Let $M$ be the incidence matrix, with columns indexed by the letters
+replaced. Set
+\[
+ M=\begin{pmatrix}40&41\\40&40\end{pmatrix},\qquad
+ d=\sqrt{1640},\quad \rho=\frac d{40},\quad
+ \lambda=40-d,\quad \alpha=\frac{\rho}{1+\rho}=41-d.
+\]
+We have $40<d<40.5$, so $1<\rho<2$, $-1/2<\lambda<0$ and
+$0<\alpha<1$. The row $(1,-\rho)$ is a left eigenvector for $\lambda$.
+Thus the words $\phi^j(a)$ approach the letter ratio $\rho:1$ while
+remaining conjugate to $a$ in $H$.
+
+To see why the generator $z$ helps, consider the identity
+\[
+     (az)\bigl(z^{-1}(bz)z\bigr)z^{-2}=ab.
+\]
+It replaces a boundary word by separate mixed loops and a compensating
+power of $z$. In the other direction, cutting a filling of the mixed
+loops over $K$ recovers positive words over $H$, but the cutting arcs
+can permute the letters. The key step in Section~\ref{sec:words} is a
+lower bound valid for \emph{every} ordering. It forces the proportion of
+$a$'s in fillings of least limiting cost to be $\alpha$.
+
+Finally each punctured torus supplies either $119$ copies of $U$ or
+$120$ copies of $V$ at a cost of one unit of negative Euler characteristic.
+The two costs per letter differ by just $1/14280$.
+This small difference preserves the minimizing proportion and makes
+the value depend on it. The last boundary represents a power of $g$.
+
+\subsection{Hyperbolicity and torsion}\label{sec:group}
+
+The first and last letters of each image agree with the input letter.
+The same holds for inverses, so $\phi$ preserves reduced junctions
+and is injective. For later use, let $F_\infty$ be the direct limit of
+$F$ under $\phi$, with stage maps $\iota_i$ satisfying
+$\iota_i(u)=\iota_{i+1}(\phi(u))$ for $i\ge0$. Then
+\[
+ H=F_\infty\rtimes\langle t\rangle,\qquad
+ t\iota_i(u)t^{-1}=\iota_i(\phi(u)).
+\]
+Indeed, the inverse action shifts $\iota_i(u)$ to $\iota_{i+1}(u)$.
+The maps $\iota_i(u)\mapsto t^{-i}ut^i$ and $u\mapsto\iota_0(u)$
+for $u\in F$, each fixing $t$, give inverse isomorphisms. Thus $F$ embeds.
+Any torsion element projects
+trivially to $\langle t\rangle$ and belongs to a free stage, so $H$ is
+torsion-free.
+
+Write $R_a=tat^{-1}A^{-1}$ and $R_b=tbt^{-1}B^{-1}$. These cyclically
+reduced relators have lengths $83$ and $84$. Among the $334$ indexed
+cyclic shifts of $R_a,R_b$ and their inverses, the longest common prefix
+of two distinct shifts has length $9$. One can check the needed upper
+bound simply by listing the first ten symbols of each shift and observing
+that they are distinct. Since $6\cdot9<83$, the presentation of $H$
+satisfies $C'(1/6)$. The small-cancellation Dehn algorithm
+\cite[Chapter~V]{ls} gives a linear isoperimetric inequality, so $H$
+is word-hyperbolic.
+
+We use small cancellation only for $H$. The four-relator presentation
+of $G$ fails $C'(1/6)$, since $(az)^{119}[p,q]^{-1}$ shares a prefix
+of length $236$ with its shift by two letters. Instead, begin with the
+torsion-free word-hyperbolic free product $K$. Amalgamate first with
+$F(p,q)$ over $\langle U^{119}\rangle=\langle[p,q]\rangle$, then with
+$F(r,s)$ over $\langle V^{120}\rangle=\langle[r,s]\rangle$.
+Both $U,V$ have infinite order by the projection $K\to\Z$ sending
+$z$ to $1$ and $H$ to $0$. The normal form theorem embeds $K$ in the
+first amalgam, so the second identification is again between infinite
+cyclic groups.
+
+On each free side the commutator is cyclically reduced and contains
+its first signed letter only once. It cannot be a proper power. Its
+cyclic subgroup is malnormal. Indeed a conjugator giving a nontrivial
+intersection must preserve the axis in the Cayley tree. The axis
+stabilizer acts freely by translations, since there are no inversions
+or vertex stabilizers. A shortest positive translation generates this
+stabilizer, which is therefore generated by the commutator up to inversion.
+Kharlampovich and Myasnikov \cite[Corollary~2]{km} require conjugate
+separation on just one side of a virtually cyclic amalgamation of
+word-hyperbolic groups. Malnormality on the free side suffices at each
+step, proving word hyperbolicity of $G$. At each step a finite-order
+element fixes a vertex of the Bass--Serre tree and hence is conjugate
+into a torsion-free factor. This proves torsion-freeness of $G$.
+
+\subsection{The exponent and a uniform genus bound}\label{sec:genus}
+
+In $H_{\rm ab}$ the relations are $39a+40b=41a+39b=0$. Thus
+$b=2a$ and $119a=0$. In $G_{\rm ab}$ the first torus gives
+$119(a+z)=0$, whence $119z=0$. In fact $z$ has order exactly $119$
+there, since sending $(a,b,z)$ to $(1,2,-2)$ in $\Z/119$ and all other
+generators to zero respects all the relations. In $G$ itself the
+embedding of $K$ gives $z$ infinite order.
+
+We will use a fixed genus $h=3358$. The word
+\[
+                    a^{119} R_a^{-39} R_b^{40}
+\]
+has exponent sum zero in every generator and length
+$119+39\cdot83+40\cdot84=6716$ before reduction.
+A balanced word of length $2h$ is a product of at most $h$ commutators.
+For its first signed letter $x$, write the word as
+$xP x^{-1}Q=[x,P]PQ$ and repeat on $PQ$. Thus
+$\cl_H(a^{119})\le h$, and conjugation by $t^j$ gives
+$\cl_H((\phi^j(a))^{119})\le h$ for every $j\ge0$.
+
+\section{A quasimorphism controlling all positive words}\label{sec:words}
+
+For a positive word $w$ define its discrepancy by
+\[
+               \Delta(w)=|w|_a-\rho |w|_b .
+\]
+The eigenvector identity $(1,-\rho)M=\lambda(1,-\rho)$ gives
+$\Delta(\phi(w))=\lambda\Delta(w)$. This contraction creates a difficulty.
+A homogeneous quasimorphism on $H$ must take the same value on $w$ and
+$\phi(w)$, whereas the discrepancies of the iterates tend to zero.
+We will count the factors needed to spell an iterate and recover a bound
+on the discrepancy of the \emph{original} word.
+
+\begin{lemma}\label{lem:q}
+There is a homogeneous quasimorphism $Q\colon H\to\R$ of defect at most
+$12$ such that every positive word $w$ satisfies
+\begin{equation}\label{eq:q}
+                 Q(w)\ge \frac{|\Delta(w)|}{650}.
+\end{equation}
+\end{lemma}
+
+Here the defect of a function $f$ is
+$D(f)=\sup_{x,y}|f(xy)-f(x)-f(y)|$. Homogeneity means that
+$f(x^k)=kf(x)$ for every integer $k$.
+
+\subsection{Recognizing blocks}\label{sec:blocks}
+
+Call a word \emph{legal} if it occurs as a contiguous factor of
+$\phi^j(c)$ for some $c\in\{a,b\}$ and $j\ge0$. Include the empty
+word. Legality passes to factors and is preserved by $\phi$.
+
+First, every legal word $v$ satisfies $|\Delta(v)|\le648$.
+Induct on the depth $j$ of an occurrence. The letter case is immediate.
+At positive depth, split $\phi^j(c)$ into $A$ and $B$ blocks.
+The occurrence consists of at most two partial blocks and the image
+of a factor at depth $j-1$, which may be empty. Each partial block
+contributes at most $81\cdot2$ in absolute discrepancy. The induction
+step follows from $324+648|\lambda|<648$.
+
+Second, we can recognize images in the reverse direction. For every
+positive $u$,
+\begin{equation}\label{eq:recognition}
+              \phi(u)\text{ legal}\quad\Longrightarrow\quad u\text{ legal}.
+\end{equation}
+Indeed, the $71+72=143$ internal windows of length ten in $A$ and $B$
+are pairwise distinct by direct enumeration. Consider any occurrence of
+$A$ or $B$ inside a concatenation of blocks. It meets at most two blocks,
+since meeting three would require at least $1+80+1$ letters. At least
+$40$ letters of the occurrence therefore lie together in a single ambient
+block. A ten-letter window in this overlap is internal to both readings.
+It determines the block type and the offset in the block, so the two
+beginnings coincide and the blocks agree. This argument requires no
+uniqueness for windows across a junction.
+
+For nonempty $u$, an occurrence of $\phi(u)$ in $\phi^j(c)$ requires
+$j\ge1$. Every one of its blocks aligns by the preceding argument, giving
+an occurrence of $u$ at depth $j-1$. This proves \eqref{eq:recognition},
+which we may iterate any number of times.
+
+\subsection{A bound independent of substitution depth}\label{sec:marked}
+
+Let $P(w)$ be the smallest number of nonempty legal factors in a
+partition of $w$, with $P(1)=0$. Single letters are legal. For positive
+words, allowing empty words,
+\begin{equation}\label{eq:join}
+              P(u)+P(v)-1\le P(uv)\le P(u)+P(v).
+\end{equation}
+Concatenating two partitions gives the upper bound. Cutting a partition
+at the junction splits at most one factor, and each fragment is legal.
+This gives the lower bound. Since $P(\phi(w))\le P(w)$, the limit
+\[
+                  L(w)=\lim_{m\to\infty}P(\phi^m(w))
+\]
+is an eventually constant integer for each $w$. It is invariant under
+$\phi$ and satisfies \eqref{eq:join} with $L$ in place of $P$.
+
+We claim that at every depth $m\ge0$,
+\begin{equation}\label{eq:original}
+                   |\Delta(w)|\le650\,P(\phi^m(w)).
+\end{equation}
+For nonempty $w$, partition $\phi^m(w)$ into $k$ legal pieces.
+Mark a letter of $w$ if a cut lies strictly inside its depth-$m$ image.
+A cut between two images marks neither letter. Several cuts in a single
+image mark just one letter. Thus at most $k-1$ letters are marked.
+
+Inside each piece, the complete unmarked images form a consecutive
+string $\phi^m(u)$, possibly empty. This string is legal, so $u$ is
+legal by $m$ applications of \eqref{eq:recognition}. Counting back in
+$w$, the unmarked letters contribute at most $648k$ in absolute
+discrepancy and the marked letters contribute at most $2(k-1)$. This
+proves \eqref{eq:original}. In particular $L(w)\ge|\Delta(w)|/650$.
+
+\subsection{Extension and homogenization}\label{sec:homogenization}
+
+On a reduced word of $F$, sum $L$ over the maximal positive runs and
+subtract $L(v)$ for each maximal negative run $v^{-1}$ with $v$ positive.
+Call the result $f$. It is antisymmetric under inversion. At a reduced
+junction only runs of like sign can merge, and \eqref{eq:join} bounds the
+change by one. In general write the factors as $uc$ and $c^{-1}v$ with
+$c$ the full cancellation segment. The three junctions
+$u\mid c$, $c^{-1}\mid v$ and $u\mid v$ are reduced. The two
+contributions from $c$ cancel, giving $D(f)\le3$.
+
+Substitution preserves the sequence of signs of the runs and creates no
+cancellation. Thus $f\circ\phi=f$. It follows that
+$f_\infty(\iota_i(u))=f(u)$ is well defined on $F_\infty$. Computation
+at a common stage gives the same defect bound, and $f_\infty$ is
+invariant under the action of every power of $t$. Set
+\[
+          f_H(xt^k)=f_\infty(x),\qquad x\in F_\infty,\quad k\in\Z .
+\]
+The semidirect product rule gives $D(f_H)\le3$ and
+$f_H(y^{-1})=-f_H(y)$. Define
+\[
+                       Q(y)=\lim_{n\to\infty}\frac{f_H(y^n)}n .
+\]
+The sequence $f_H(y^n)+3$ is subadditive, and
+$|f_H(y^n)-nf_H(y)|\le3(n-1)$. The limit exists and satisfies
+$|Q-f_H|\le3$. Passage to subsequences and antisymmetry give
+homogeneity, and $D(Q)\le3+3\cdot3=12$. Applying the bounded defect
+estimate to $xy^nx^{-1}$ and dividing by $n$ also gives conjugacy
+invariance. Finally, for positive $w$,
+\[
+              f_H(w^n)=L(w^n)\ge n|\Delta(w)|/650.
+\]
+This proves Lemma~\ref{lem:q}. \hfill\qedsymbol
+
+\subsection{The surface inequality}\label{sec:pants}
+
+For every surface $S$ over $H$ without disk or sphere components,
+\begin{equation}\label{eq:pants}
+          \left|\sum_{\gamma\subset\partial S}Q(\gamma)\right|
+                    \le 12(-\chi(S)).
+\end{equation}
+On a pair of pants the three oriented boundary classes have
+representatives with product one, so the inequality follows from the
+defect bound. Cut into pants and cancel opposite terms by conjugacy
+invariance. Annuli and tori contribute zero. In particular, if all the
+boundary words $w_i$ are positive with total letter counts $u,v$, then
+\[
+    -\chi(S)\ \ge\ \frac{\sum_i|\Delta(w_i)|}{7800}
+              \ \ge\ \frac{|u-\rho v|}{7800}.
+\]
+Only the total counts enter this bound. The letters may occur in any order.
+
+\section{Surfaces over the free product}\label{sec:freeproduct}
+
+Consider a surface $T$ over $K$ without disk or sphere components.
+Allow disconnected surfaces and boundary circles labelled by arbitrary
+nonzero powers of $U,V,z$. Let the sums of their signed exponents,
+in that order, be $(u,v,-n)$, where $n>0$. Projection to the $z$-factor
+gives $u+v=n$. Put
+\[
+ x(T)=\frac un,\qquad c(T)=\frac{-\chi(T)}n,\qquad
+ E(x)=1+\frac{|x-\rho(1-x)|}{7800}
+     =1+\frac{1+\rho}{7800}|x-\alpha|.
+\]
+
+\begin{lemma}\label{lem:cost}
+Every such surface satisfies $c(T)\ge E(x(T))$, including when
+$x(T)\notin[0,1]$. There are connected surfaces $T_j$ for which
+$x(T_j)\to\alpha$ and $c(T_j)\to1$.
+\end{lemma}
+
+We first prove the inequality for $u,v\ge0$. We then construct the
+surfaces $T_j$ over $K$ and use them to handle both remaining signs.
+
+\subsection{Removing opposite boundary degrees}\label{sec:normalize}
+
+Suppose $u,v\ge0$. Some individual exponents may still have the wrong
+sign. To pair such circles by annuli we first equalize the magnitudes
+of all exponents. For example, exponents $2$ and $-3$ cannot be glued
+directly. A six-sheeted cover of the two circles can give two lifts of
+exponent $6$ and three of exponent $-6$. We need compatible lifts on
+a cover of the entire surface.
+
+Discard closed components. In each of the following steps take the same
+total covering degree on every component.
+\begin{enumerate}
+\item Choose a prime $P_0$ larger than every boundary count and larger
+than two. On a planar component with $b_0\ge3$ boundary circles, take
+the cyclic cover defined by boundary residues
+$1,\ldots,1,1-b_0$ modulo $P_0$. Their sum is zero. The cover is
+connected and each boundary has a single lift. Its genus is
+$(P_0-1)(b_0-2)/2>0$ by Euler characteristic. Take $P_0$ copies of
+each other component.
+
+\item On every positive-genus component use the connected double cover
+given by sending one handle generator to $1$ modulo two and every other
+generator to zero. Each boundary has two identical lifts on the same
+component. Take two copies of each annulus.
+
+\item Let $J$ be a common multiple of the absolute boundary exponents
+now present. On each component of positive genus, assign the two lifts
+with exponent $e$ the respective residues $e,-e$ in $\Z/J$. These
+assignments sum to zero and therefore extend to a homomorphism.
+On an annulus the absolute exponents agree by projection to the
+$z$-factor, so use opposite residues of that magnitude. Take the
+degree-$J$ cover defined by the translation action on $\Z/J$, allowing
+a disconnected cover. Each such translation has $|e|$ cycles of
+length $J/|e|$. The lifted boundary exponents are all $\pm J$.
+\end{enumerate}
+
+Before gluing, both the signed totals and Euler characteristic have
+been multiplied by $2P_0J$. Pair as many opposite powers of each label
+as possible by annuli. This preserves Euler characteristic and the
+signed totals. The components have nonpositive Euler characteristic
+throughout, so discarding new closed components can only lower the cost.
+The remaining mixed powers are positive and the pure $z$-powers are
+negative. A label of total zero disappears. Since $x(T)$ is unchanged,
+it suffices to give the lower bound for the resulting surface.
+
+\subsection{Cutting along the free product}\label{sec:cut}
+
+Join a space for $H$ to a circle for $z$ by an interval. Use $T,u,v,n$
+for the normalized surface and its current totals. Read each $U$ and $V$
+in normal form, crossing the interval and returning. Put all pure
+$z$-boundaries on the circle. After making the map transverse to the
+midpoint of the interval, its inverse image consists of $n$ proper arcs
+and possibly some circles. Indeed, there are $2n$ boundary crossings.
+
+We record the compression argument also needed in
+Section~\ref{sec:lower}. Cutting along a two-sided circle with
+null-homotopic image and capping both new circles raises Euler
+characteristic by two. Starting without closed components, at most one
+sphere can result in a single step. Discard it if it occurs and discard
+any other closed components. A disk on an original boundary would
+contract a nontrivial group element. Thus these operations never
+increase $-\chi$. Here all inverse-image circles map to a point, and
+the caps can be pushed to opposite sides of the midpoint without
+creating further crossings.
+
+Cut along the $n$ arcs to obtain surfaces $S_H$ and $S_z$. After
+contracting the half-interval, every boundary of $S_H$ is a nonempty
+positive word. Between consecutive crossings on the $H$ side there is
+exactly one letter $a$ or $b$, and the arcs contribute no letters.
+The total counts are $u,v$. On the circle side each boundary is either
+an original negative $z$-power or a positive concatenation of $z$'s.
+There are no disks on either side, by the embedding of $F$ in $H$ and
+the nonzero winding numbers on the circle. The cuts raise Euler
+characteristic by $n$. Section~\ref{sec:pants} now gives
+\begin{equation}\label{eq:cut}
+  -\chi(T)\ \ge\ n-\chi(S_H)-\chi(S_z)
+             \ \ge\ n+\frac{|u-\rho v|}{7800}.
+\end{equation}
+The normalization preserves the ratio and can only lower the cost per
+degree, so this proves the desired inequality for $0\le x(T)\le1$.
+
+\subsection{Surfaces approaching the minimum}\label{sec:comparison}
+
+Let $w_j=\phi^j(a)$ with letter counts $a_j,b_j$ and length
+$\ell_j=a_j+b_j$. Since $(a_j,b_j)^{\mathsf T}=M^j(1,0)^{\mathsf T}$,
+\begin{equation}\label{eq:freq}
+ \ell_j\ge80^j,\qquad a_j-\rho b_j=\lambda^j,\qquad
+ x_j=\frac{a_j}{\ell_j}
+     =\alpha+\frac{\lambda^j}{(1+\rho)\ell_j}.
+\end{equation}
+Write $w_j^{119}=h_1\cdots h_{n_j}$ with each $h_i$ a letter and
+$n_j=119\ell_j$. We construct a genus-$h$ surface $T_j$ over $K$ with
+one separate boundary $h_i z$ per letter and one boundary $z^{-n_j}$.
+Indeed,
+\begin{equation}\label{eq:telescope}
+   \left(\prod_{i=1}^{n_j} z^{-(i-1)}(h_i z)z^{i-1}\right)z^{-n_j}
+     =h_1\cdots h_{n_j}.
+\end{equation}
+After $i$ factors the partial product is $h_1\cdots h_i z^i$.
+By Section~\ref{sec:genus}, the right hand side is a product of at most
+$h$ commutators. Use the displayed conjugates for the based boundary
+loops in the surface relation and express the inverse product by the
+handles, padding with trivial handles if necessary. This realizes the
+relation and gives a connected surface with $n_j+1$ boundary circles.
+Consequently
+\begin{equation}\label{eq:comparison}
+     x(T_j)=x_j,\qquad -\chi(T_j)=n_j+2h-1,\qquad
+     c(T_j)=1+\frac{2h-1}{119\ell_j}.
+\end{equation}
+
+\subsection{Arbitrary signed totals}\label{sec:signs}
+
+Fix any $T$ as in Lemma~\ref{lem:cost} and write $x=x(T)$. The point
+$\alpha$ is interior to $[0,1]$, so there is a rational
+$\theta=k/m\in(0,1)$ small enough that
+$\theta x+(1-\theta)\alpha\in(0,1)$. Fix this $\theta$.
+For all sufficiently large $j$, the same holds with $x_j$ in place of
+$\alpha$. Take the disjoint union of $k n_j$ copies of $T$ and
+$(m-k)n$ copies of $T_j$. Their respective shares of the total exterior
+degree are $\theta$ and $1-\theta$. Both mixed totals of the union are
+positive. Applying \eqref{eq:cut} to the union gives
+\[
+ \theta c(T)+(1-\theta)c(T_j)
+    \ \ge\ E\bigl(\theta x+(1-\theta)x_j\bigr).
+\]
+Let $j\to\infty$. By \eqref{eq:comparison} the left hand side tends to
+$\theta c(T)+1-\theta$, and the right hand side tends to
+$1+\theta(1+\rho)|x-\alpha|/7800$. Subtract $1-\theta$ and divide by
+$\theta$ to obtain $c(T)\ge E(x)$. This proves Lemma~\ref{lem:cost}.
+\hfill\qedsymbol
+
+The lemma identifies a precise obstruction to a rational linear program
+for this filling problem. If $\mathcal A$ is the set of attainable pairs
+$(x(T),c(T))$, then
+\[
+                \overline{\mathcal A}\cap\{c=1\}=\{(\alpha,1)\}.
+\]
+The inequality persists in the closure, and $T_j$ supplies the point of
+equality. A singleton section of a rational polyhedron by a rational
+hyperplane would be rational. The same applies to a coordinate projection
+of a rational polyhedron. It remains to make the irrational coordinate
+visible in the value for one element.
+
+\section{A lower bound for every power}\label{sec:lower}
+
+Lemma~\ref{lem:q} controls the cut surfaces over $H$. Its quasimorphism
+$Q$ has domain $H$, so it cannot be evaluated at $z^{119}$ in $G$.
+We bound the genus of a filling in $G$ by cutting it into a central
+surface over $K$, to which Lemma~\ref{lem:cost} applies, and two
+surfaces over punctured tori.
+
+\subsection{Cutting the two amalgams}\label{sec:amalgams}
+
+Use a graph of spaces with central vertex space for $K$ and two outer
+vertex spaces, each a compact oriented torus with one open disk removed.
+The edge annuli run from the loops $U^{119},V^{120}$ to the respective
+torus boundaries.
+
+Fix $m\ge1$ and put $n=119m$. Since commutator length is unchanged by
+inversion, start with a surface of genus $\cl_G(g^m)$ having one boundary
+$z^{-n}$ in the central space. Make its map transverse to the two
+middle circles of the edge annuli. The inverse images are circles.
+Compress any of degree zero as in Section~\ref{sec:cut}, using caps in
+the edge annuli pushed to the respective sides. This can only lower the
+cost. Cut along the remaining circles, all of nonzero degree. A disk
+would contract either a nonzero power in an injective edge group or the
+original power of $z$, both impossible. Euler characteristic is additive
+across cutting circles. Retracting each half-annulus to its vertex space
+gives the required boundary labels.
+
+On the central surface let the signed totals in units of $U,V$ be
+$u,v$. They are multiples of $119,120$ respectively. The exterior
+boundary is $z^{-n}$, so projection in $K$ gives $u+v=n$. In fact
+$v=n-u$ is divisible by both $119$ and $120$, hence by $14280$.
+These divisibilities leave the signs undetermined. A boundary from
+an edge annulus can run in either direction, even though the exterior
+degree is fixed. Lemma~\ref{lem:cost} applies to the entire central
+surface with these signed totals and gives the lower bound $nE(x)$
+for its cost, where $x=u/n$.
+
+\subsection{The cost of a torus boundary}\label{sec:degree}
+
+Let $S$ be a connected piece on a torus side. Its map to the punctured
+torus is a map of pairs. Naturality of the boundary homomorphism
+identifies the relative degree $e$ with the sum of the oriented boundary
+degrees. Double the map along the boundary. The target double has genus
+two, and the degree is still $e$, as seen by restriction to the interior
+of one target half. The source double has genus $k=1-\chi(S)\ge1$.
+
+Triangulate a fundamental polygon of the source double by $4k-2$
+triangles, allowing the usual edge identifications. In a hyperbolic
+metric of curvature $-1$ on the target, straighten the lifted images
+of these triangles equivariantly. Each triangle has absolute area at
+most $\pi$, and their signed areas sum to $4\pi e$ by the degree formula.
+Thus $4|e|\le4k-2$. Integrality gives $|e|\le k-1=-\chi(S)$.
+Summing over components and using the triangle inequality proves the
+same estimate for the total degree on a disconnected side.
+
+The orientations along a seam are opposite on its two sides. Hence the
+two outer surfaces cost at least $|u|/119$ and $|v|/120$. Adding the
+three bounds gives
+\begin{equation}\label{eq:global}
+ \frac{2\cl_G(g^m)-1}{119m}
+   \ \ge\ E(x)+\frac{|x|}{119}+\frac{|1-x|}{120}.
+\end{equation}
+
+\subsection{Why the minimum stays at the irrational proportion}\label{sec:slope}
+
+Put $s_0=1+\alpha/119+(1-\alpha)/120$. Replacing the last two
+absolute values in \eqref{eq:global} by their signed arguments gives an
+affine contribution of slope $1/119-1/120=1/14280$. Therefore, for all
+$x\in\R$,
+\begin{equation}\label{eq:slope}
+ E(x)+\frac{|x|}{119}+\frac{|1-x|}{120}
+ \ \ge\ s_0+
+ \left(\frac{1+\rho}{7800}-\frac1{14280}\right)|x-\alpha|.
+\end{equation}
+The coefficient is strictly positive and there is equality at $\alpha$.
+This identifies the unique real minimizer even when a seam can run in
+either direction. Letting $m\to\infty$ in \eqref{eq:global} gives
+\begin{equation}\label{eq:lower}
+ \scl_G(g)\ \ge\ C,\qquad C=\frac{119}{2}s_0
+     =\frac{119}{2}\left(1+\frac{\alpha}{119}+\frac{1-\alpha}{120}\right).
+\end{equation}
+
+\section{Matching the two attaching degrees}\label{sec:upper}
+
+The surfaces $T_j$ have the right limiting proportions, but every mixed
+boundary on $T_j$ has exponent one. We need powers $119$ and $120$
+simultaneously, while keeping the number of exterior boundaries small
+relative to their total degree. A single cyclic cover of fixed degree
+$D=119\cdot120=14280$ achieves both requirements.
+
+For $j\ge1$, the surface $T_j$ of \eqref{eq:telescope} has $119a_j$
+boundaries labelled $U$, $119b_j$ labelled $V$, and one labelled
+$z^{-119\ell_j}$. Define a homomorphism from $\pi_1(T_j)$ to $\Z/D$
+by assigning $120$ to every $U$ boundary, $119$ to every $V$ boundary
+and zero to the handle generators. Give the last boundary the residue
+\[
+  r_j=-120(119a_j)-119(119b_j)\equiv119b_j\pmod D .
+\]
+The boundary sum is zero modulo $D$, as required by the surface
+relation. This character is defined on the source surface and need not
+factor through $K$. Both letters occur for $j\ge1$, and $119,120$
+generate $\Z/D$, so the cover is connected.
+
+Each $U$ circle has $D/119$ lifts of degree $119$ and each $V$ circle
+has $D/120$ lifts of degree $120$. Thus the map to the central space
+takes every lifted mixed boundary to exactly one of the two attaching
+powers, up to conjugacy.
+
+Attach a punctured torus along each such lift, using an annular collar
+and orienting the torus to give the inverse loop. The exterior circle
+lifts to
+\[
+    b'_j=\gcd(D,r_j)=119\gcd(120,b_j)
+\]
+circles of degree $D/b'_j$, each reading $g^{-\ell_j D/b'_j}$.
+In particular $1\le b'_j\le D$. The negative Euler characteristic
+after attaching the tori is
+\begin{equation}\label{eq:cover}
+  B_j=D(119\ell_j+2h-1)
+       +\frac{D}{119}\,119a_j+\frac{D}{120}\,119b_j .
+\end{equation}
+
+Join the remaining circles by $b'_j-1$ pairs of pants mapping to the
+$z$-circle, each time adding two exponents. The resulting connected
+surface has one boundary $g^{-D\ell_j}$ and negative Euler characteristic
+$B_j+b'_j-1$, hence genus $(B_j+b'_j)/2$. It follows that
+\begin{equation}\label{eq:upper}
+\begin{aligned}
+ \frac{\cl_G(g^{D\ell_j})}{D\ell_j}
+ &\le \frac{119}{2}\left(1+\frac{x_j}{119}+\frac{1-x_j}{120}\right)
+        +\frac{2h-1}{2\ell_j}+\frac{b'_j}{2D\ell_j}\\
+ &\le C+\frac{h+1/240}{\ell_j}.
+\end{aligned}
+\end{equation}
+Indeed, the first term has slope $1/240$ in $x_j$, and
+\eqref{eq:freq} gives $|x_j-\alpha|\le1/\ell_j$. The other two terms
+sum to at most $h/\ell_j$. Since $\ell_j\ge80^j$, this subsequence of
+powers gives $\scl_G(g)\le C$ by subadditivity. Together with
+\eqref{eq:lower} this yields
+\[
+       \scl_G(z^{119})=C=\frac{14280+119+\alpha}{240}
+                        =\frac{14440-\sqrt{1640}}{240}.
+\]
+The integer $1640$ lies strictly between $40^2$ and $41^2$.
+The class of $g$ is rational in $\BH(G)$ and nonzero since its stable
+commutator length is positive. Piecewise rational linearity on its span
+would give a rational value at $g$, a contradiction. This proves the
+theorem. \hfill\qedsymbol
+
+\section{The extremal functional and related results}\label{sec:scope}
+
+\subsection{An extremal quasimorphism on the amalgam}\label{sec:dual}
+
+The surface inequalities also give a dual description of the answer.
+We give the argument because it specifies values on the two seams as
+well as on $z$. Assign
+\[
+        F_0(U)=1/119,\qquad F_0(V)=1/120,\qquad F_0(z)=s_0.
+\]
+Interpret these first as values on three formal generators, extending
+to powers by multiplication. On a central surface with totals
+$(u,v,-n)$, $n=u+v$, the assigned boundary sum is
+\[
+  \frac{u}{119}+\frac{v}{120}-ns_0
+    =-n+\frac{u-\alpha n}{14280}
+    =-n+\frac{u-\rho v}{(1+\rho)14280}.
+\]
+For $n>0$ its absolute value is bounded by $-\chi$ by
+Lemma~\ref{lem:cost}. Reverse orientation for $n<0$. For $n=0$, take
+$k$ copies and add one fixed $T_0$ from Section~\ref{sec:comparison}.
+Apply the positive-total bound, divide by $k$ and let $k$ tend to
+infinity.
+
+For a surface over $G$ with exterior boundary powers of $U,V,z$,
+place all exterior loops in the central space. Cap degree-zero boundaries,
+discard closed components and compress degree-zero seams as before.
+These operations do not increase the sum of $\max(0,-\chi)$ over
+components. The remaining boundary powers and edge loops are essential,
+so cutting produces no disks. Both central attaching loops have assigned
+value one. On each outer side the degree estimate of
+Section~\ref{sec:degree} bounds the absolute signed sum there by the
+cost of that side. The seam contributions cancel, bounding the absolute
+assigned exterior sum by the original total cost.
+
+All three loops are real homological boundaries by the defining
+relations and Section~\ref{sec:genus}. For rational combinations clear
+denominators and apply the surface formula for chains
+\cite[Proposition~2.74]{scl}. It gives $|F_0|\le 2\scl_G$ on rational
+triples, hence on real triples by continuity. In particular the
+assignment kills the kernel of the map to $\BH(G)$. Extend the
+resulting functional to $\BH(G)$ by Hahn--Banach with the same bound,
+then extend linearly across a complement in the space of real
+$1$-chains modulo conjugacy and powers. Evaluation on elements gives
+a homogeneous class function $\Psi$.
+
+The chain $x+y-xy$ bounds a pair of pants, so $D(\Psi)\le1$.
+Conversely, a homogeneous quasimorphism has absolute value at most its
+defect on a commutator, by applying the defect inequality to $xyx^{-1}$
+and $y^{-1}$. Here $\Psi([p,q])=119\Psi(U)=1$. Thus
+\[
+        D(\Psi)=1,\qquad
+        \frac{\Psi(g)}{2D(\Psi)}=\frac{119s_0}{2}=\scl_G(g).
+\]
+This is an existence argument for a Bavard extremal quasimorphism
+\cite[Theorem~2.70]{scl}. It also distinguishes $\Psi$ from the
+explicit $Q$ of Lemma~\ref{lem:q}. Indeed,
+$\Psi(b)\le 1/120-s_0+1=-\alpha/14280<0$, whereas $Q(b)>0$.
+
+\subsection{Comparison with other constructions}\label{sec:related}
+
+The formula of Chen and Heuer \cite[Theorem~4.2]{ch} expresses stable
+commutator length on sums of vertex chains as an infimum over adjustments
+by edge chains. Here the two edge degrees supply just such an adjustment.
+The issue is the shape of the central cost near its minimum.
+Chen's rationality theorem \cite[Theorem~5.11]{chen} assumes vanishing
+vertex stable commutator length and central, mutually commensurable
+incident edge images. In our example, \eqref{eq:q} and \eqref{eq:pants}
+give $\scl_H(a^{119})>0$ by applying them to fillings of $a^{119m}$.
+The retraction $K\to H$ gives the same positivity in $K$. The free
+vertex groups also have noncentral edge images.
+
+The examples of Zhuang \cite{zhuang} and Fournier-Facio and Lodha
+\cite{ffl} obtain irrational values in finitely presented groups using
+lifts of circle actions with an infinite central translation. A
+nonelementary word-hyperbolic group has finite center. Heuer
+\cite[Proposition~B and Corollary~C]{heuer} realizes values using
+infinite small-cancellation presentations. Here conjugation by one
+stable letter encodes all substitution depths in a finite presentation.
+
+For comparison, the universal groups proposed by Blanchi
+\cite[Theorem~A]{blanchi1}, \cite[Theorem~C]{blanchi2} contain every
+finitely generated recursively presented group via embeddings preserving
+stable commutator length. Such groups contain $\Z^2$, which precludes
+word hyperbolicity. Neither construction enters the proof above.
+
+\paragraph{Finite verification.}
+The script \texttt{verify.py} checks the printed substitution words,
+the overlaps for $H$, the internal windows, the exponent sums, the genus
+certificate, the quadratic identities and the covering orders. It tests
+the frequency, boundary, genus and error formulas for $1\le j\le64$
+by exact arithmetic. The proofs for all words, surfaces and depths,
+including the passage to the limit, are given above.
+
+\newpage
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{blanchi1}
+L.~Blanchi, \href{https://hexagonmath.org/2612.07318v3}{\emph{Universal
+groups for stable commutator length and simplicial volume}},
+Hexagon 2612.07318 (2026).
+
+\bibitem{blanchi2}
+L.~Blanchi, \href{https://hexagonmath.org/2612.09284v2}{\emph{Universal
+groups, simplicial seminorms and bounded cohomology}},
+Hexagon 2612.09284 (2026).
+
+\bibitem{scl}
+D.~Calegari, \href{https://math.uchicago.edu/~dannyc/books/scl/scl.pdf}{\emph{scl}},
+MSJ Memoirs \textbf{20}, Mathematical Society of Japan, Tokyo, 2009.
+
+\bibitem{free}
+D.~Calegari, \doi{10.1090/S0894-0347-09-00634-1}{Stable commutator
+length is rational in free groups}, J.~Amer. Math. Soc. \textbf{22}
+(2009), no.~4, 941--961.
+
+\bibitem{gap}
+D.~Calegari and K.~Fujiwara, \doi{10.4171/GGD/75}{Stable commutator
+length in word-hyperbolic groups}, Groups Geom. Dyn. \textbf{4}
+(2010), no.~1, 59--90.
+
+\bibitem{chen}
+L.~Chen, \doi{10.1007/s00222-020-00951-0}{Scl in graphs of groups},
+Invent. Math. \textbf{221} (2020), no.~2, 329--396.
+
+\bibitem{ch}
+L.~Chen and N.~Heuer, \emph{Spectral gap of scl in graphs of groups
+and $3$-manifolds}, \href{https://arxiv.org/abs/1910.14146}{arXiv:1910.14146}.
+
+\bibitem{surface}
+M.~Forester and J.~Malestein, \doi{10.1017/prm.2023.121}{On stable
+commutator length of non-filling curves in surfaces},
+Proc. Roy. Soc. Edinburgh Sect.~A \textbf{155} (2025), no.~3, 975--992.
+
+\bibitem{ffl}
+F.~Fournier-Facio and Y.~Lodha, \doi{10.1016/j.aim.2023.109162}{Second
+bounded cohomology of groups acting on $1$-manifolds and applications to
+spectrum problems}, Adv. Math. \textbf{428} (2023), 109162.
+
+\bibitem{heuer}
+N.~Heuer, \emph{The full spectrum of scl on recursively presented groups},
+\href{https://arxiv.org/abs/1909.01309}{arXiv:1909.01309}.
+
+\bibitem{km}
+O.~Kharlampovich and A.~Myasnikov,
+\doi{10.1090/S0002-9947-98-01773-5}{Hyperbolic groups and free constructions},
+Trans. Amer. Math. Soc. \textbf{350} (1998), no.~2, 571--613.
+
+\bibitem{kourovka}
+E.~I.~Khukhro and V.~D.~Mazurov (eds.),
+\href{https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt-2.pdf\#page=131}{\emph{Unsolved
+problems in group theory. The Kourovka Notebook}}, no.~21, Sobolev
+Institute of Mathematics, Novosibirsk, 2026, Problem~18.40
+(D.~Calegari), p.~131.
+
+\bibitem{ls}
+R.~C.~Lyndon and P.~E.~Schupp,
+\doi{10.1007/978-3-642-61896-3}{Combinatorial group theory},
+Classics in Mathematics, Springer, Berlin, 2001.
+
+\bibitem{zhuang}
+D.~Zhuang, \doi{10.3934/jmd.2008.2.499}{Irrational stable commutator
+length in finitely presented groups}, J.~Mod. Dyn. \textbf{2} (2008),
+no.~3, 499--507.
+\end{thebibliography}
+\end{document}
