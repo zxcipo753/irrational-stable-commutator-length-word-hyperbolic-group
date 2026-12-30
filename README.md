@@ -1,29 +1,30 @@
 # Prescribing Algebraic Stable Commutator Length in Torsion-Free Word-Hyperbolic Groups
 
-Qian Peng and Peiwei Wu · December 29, 2026 · v1.1.1
+Qian Peng and Peiwei Wu · December 29, 2026
 
 [Zenodo concept DOI for all versions](https://doi.org/10.5281/zenodo.25751962)
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Exact finite checks](verify.py) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS.txt)
+[LaTeX source](main.tex) · [Exact finite checks](verify.py) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS.txt)
 
-Every nonnegative real algebraic number occurs as stable commutator length in the commutator subgroup of a torsion-free word-hyperbolic group. For a positive target $s$, Theorem 1 gives a generator $z$ of infinite order with
+Every nonnegative real algebraic number occurs as stable commutator length in the commutator subgroup of a two-generator torsion-free word-hyperbolic group. For a positive target $s$, Theorem 1 gives a generator $z$ of infinite order in that subgroup with
 
 $$
 \operatorname{scl}_G(z)=s,\qquad
 \operatorname{cl}_G(z)=\lceil s+1/2\rceil .
 $$
 
-This is the least possible commutator length. With $d=\max\{2,[\mathbb Q(s):\mathbb Q]\}$, the presentation uses $3d+4$ generators and $2d+1$ relators. Zero is realized by the identity with commutator length zero. Any finite list can be realized simultaneously.
+Both the generator count and the ordinary length are minimal. For $e=[\mathbb Q(s):\mathbb Q]$ we give $e+1$ relators with a named generator or $e$ relators with a word. These bounds are attained as minimum presentation counts for the respective groups constructed here. Other groups realizing $s$ may need fewer relations. The intermediate presentation uses $3d+4$ generators and $2d+1$ relators for $d=\max\{2,e\}$. Finite lists occur simultaneously with optimal ordinary lengths. The identity realizes zero.
 
-For each algebraic $\xi>5/2$, Theorem 2 realizes the values $\xi-1/n$ for all $n\ge3$ and the limit $\xi$ in one fixed group. The group may depend on $\xi$.
+For each real algebraic $s\ge 0$, one two-generator group in this class realizes $s$ plus every finite sum of terms $1-1/(2n)-1/(2m)$ with integers $n,m\ge2$. At $s=0$ one can take the free group of rank two. In particular each real algebraic $\xi\ge3/4$ can occur on a generator of optimal ordinary length with the values $\xi-1/(2m)$ in the same group for all $m\ge2$. The group may depend on $\xi$. This gives a sufficient threshold for accumulation, with no claim of a first accumulation point.
 
 ## Guide to the construction
 
 - Sections 2–4 bound the cost of signed surfaces and convert two integer weights per letter into the prescribed stable and ordinary lengths.
 - Section 5 chooses one substitution for an embedded real number field. Increasing the powers used for the weights leaves the substitution fixed.
-- Section 6 gives the accumulation words. Section 7 gives two thirteen-generator examples with values $1/(65538-\sqrt[3]{4})$ and $\sqrt[3]{2}/4$.
-- Section 8 gives the eight-generator group with $\operatorname{scl}_G(z^{119})=(14440-\sqrt{1640})/240$. It answers [Kourovka Problem 18.40](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt-2.pdf#page=131) in the negative and prescribes the values of a defect-one extremal quasimorphism on both attaching loops.
-- Section 9 discusses the right-computable upper bound. The full spectrum remains open.
+- Section 6 computes a two-parameter family by gluing surfaces along four kinds of turns. It also gives explicit words for the sequence with limit $s+5/2$. Section 7 gives two thirteen-generator examples with values $1/(65538-\sqrt[3]{4})$ and $\sqrt[3]{2}/4$.
+- Section 8 gives the eight-generator group with $\operatorname{scl}_G(z^{119})=(14440-\sqrt{1640})/240$. It answers [Kourovka Problem 18.40](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt-2.pdf#page=131) in the negative and determines the values of every normalized extremal quasimorphism on both attaching loops.
+- Section 9 proves an embedding preserving ordinary commutator length on the derived subgroup and stable length on real boundary chains, and completes the two theorems.
+- Section 10 gives the right-computable upper bound and describes the scope of both verification methods.
 
 ## Reproduction
 
@@ -31,7 +32,7 @@ Check the distributed files before rebuilding the PDF. The verifier uses only th
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-python3 -B verify.py
+python3 -B -W error verify.py
 SOURCE_DATE_EPOCH=0 tectonic -X compile main.tex
 ~~~
 
@@ -47,27 +48,12 @@ The bibliography is included in the source. The verifier also runs by itself. Wi
 
 The paper proves the general existence, surface, group-theoretic, limiting and duality arguments. The script checks finite data and substitutions into cited formulas. It does not minimize genus over arbitrary surfaces or compute free-group stable commutator length independently.
 
-## Lean 4 companion (Stage 1)
+## Earlier archived formalization
 
-**One of six numbered results is fully formalized.** Lemma 2.1 gives a single homogeneous quasimorphism for all admissible tests. The other five results are partial.
-
-- In Theorem 1, the general weight construction starts with a substitution, spectral data and an integral matrix action. In the formal presentation count, $d$ is the alphabet size. Constructing those inputs with $d=\max\{2,[\mathbb Q(s):\mathbb Q]\}$ and realizing arbitrary finite lists remain open in Lean.
-- Theorem 2 takes a witness and the surgery and free-product formulas as inputs. The words, the endpoint calculation and the conditional limit are proved.
-- Proposition 3.1 assumes the mixed-boundary decomposition (`SplitMixed`). The length equalities in Proposition 4.1 also require the leaf decomposition (`SplitLeaves`). The formalization proves torsion-freeness of the ascending core. Word hyperbolicity and torsion-freeness of the final amalgams remain to be proved in Lean.
-- For Corollary 8.1, the upper bound and irrationality of the candidate number are proved. Equality requires `CentralCut` and `AmalgamCut`. The geometric, rational-line and dual conclusions remain open in Lean.
-
-Place the separate archive `Scl-lean4-stage1-v111.tar.gz` beside the manuscript. From that directory, use Python 3.12 or later and a fresh destination. The archive contains the bundle files at its root.
-
-~~~sh
-python3 -B -m tarfile --filter data -e Scl-lean4-stage1-v111.tar.gz Scl-lean4-stage1
-python3 -W error -B Scl-lean4-stage1/verify_bundle.py .
-python3 -W error -B Scl-lean4-stage1/scope_audit.py main.tex
-~~~
-
-These offline checks compare the distributed files, proof reports and manuscript against the recorded inputs for either v1.1.0 or v1.1.1. They do not run a proof kernel. See `Scl-lean4-stage1/SCOPE.md` and `verification.json` inside the bundle for the precise hypotheses and 16 outstanding prerequisites. The finite checks above are independent.
+This analytic revision does not bundle a Lean 4 archive. The [earlier deposit](https://doi.org/10.5281/zenodo.25762951) includes a Stage-1 archive proving Lemma 2.1 in full and partial statements for the prior parameter choices; the sharpened constants, two-parameter family, dual argument, two-generator embedding in Proposition 9.1, and presentation bounds here are proved analytically in the paper.
 
 ## Title history
 
-The former title (v1.0.0) was *Irrational Stable Commutator Length in a Torsion-Free Word-Hyperbolic Group*. The algebraic prescription and the worked quadratic construction appear together in this manuscript.
+The former title was *Irrational Stable Commutator Length in a Torsion-Free Word-Hyperbolic Group*. The algebraic prescription and the worked quadratic construction appear together in this manuscript.
 
 [Repository](https://github.com/zxcipo753/irrational-stable-commutator-length-word-hyperbolic-group) · Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
