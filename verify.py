@@ -2,7 +2,7 @@
 """Exact finite checks for algebraic stable commutator length.
 
 Uses only the Python standard library. If main.tex is present alongside this
-file, compare the printed substitutions, radical table and cubic weight rows.
+file, compare the printed substitutions, radical table and factored cubic rows.
 Topology, the general existence argument and the limits are proved in the paper.
 """
 
@@ -234,7 +234,7 @@ def check_words(M, w0):
               "relator certificate")
     print("d=%d: lengths %d..%d, %d unique windows, %d distinct shift prefixes" %
           (d, m, L, len(windows), len(prefixes)))
-    return 12*(8*L+2)
+    return 2*(4*L+2)
 
 
 def matrix_data(d, coeffs, rho, R):
@@ -293,7 +293,7 @@ def criterion(v, s, k, h, C, h0=1):
     errors = [b-s*a for a, b in zip(k, h)]
     check(dot(errors, v) == 0, "exact target on frequency vector")
     E = max(x.abs_bound() for x in errors)
-    check(2*E*C < 1, "strict penalty comparison")
+    check(E*C <= 1, "penalty comparison")
     return E
 
 
@@ -336,19 +336,52 @@ def check_signed_costs(v, k, s, C):
     print("  Small cubic: 3993 signed cost comparisons pass.")
 
 
+def prefix_counts(images, M):
+    """Compare actual positive suffixes with the count-vector recurrence."""
+    letters = "abc"[:len(images)]
+    fixed = images[0]
+    while len(fixed) < 256:
+        fixed = "".join(images[letters.index(c)] for c in fixed)
+    expanded = ""
+    old = [0] * len(images)
+    for length, c in enumerate(fixed[:256], start=1):
+        i = letters.index(c)
+        expanded += images[i]
+        check(expanded.startswith(fixed[:length]), "fixed prefix")
+        suffix = expanded[length:]
+        counts = [suffix.count(x) for x in letters]
+        check(counts == [x + M[j][i] - (i == j) for j, x in enumerate(old)],
+              "positive suffix counts")
+        yield i, counts
+        old = counts
+
+
 def check_cubic(rho, M, v, C):
     N = 65536
     t = N + 2
     # Invert t-rho^2 by multiplying by t^2 + t*rho^2 + rho^4.
     s = (t*t + t*rho**2 + rho**4)/(t**3-4)
     k, h = [N, N, N+1], [1, 1, 1]
-    check(C == 27000 and 2*C < N, "cubic penalty")
+    check(C == 2252 and C < N, "cubic penalty")
+    low, high = (C*(1-v[2])-v[2]).bounds(short=True)
+    check(1322 < low <= high < 1323, "threshold for the all-genus-one test")
     check(v[2] == 2-rho**2 and s*(N+v[2]) == 1, "cubic value")
     check((t*s-1)**3 == 4*s**3, "cubic equation")
     check((t*s-1)**2 == 2*rho*s**2, "recover the field generator")
     E = criterion(v, s, k, h, C)
     check_depths(M, v, k, h, s, E)
-    check_signed_costs(v, k, s, C)
+    last = 0
+    for i, counts in prefix_counts(CUBIC, M):
+        degree = dot(k, counts)
+        check(degree-last == dot(k, [row[i] for row in M])-k[i] > 0,
+              "positive bounded step")
+        last = degree
+        genus = 1 + dot(h, counts)
+        low, high = (genus-s*degree).bounds()
+        check(F(3, 4) < low <= high < F(5, 4), "prefix genus and rounding")
+    print("  Cubic prefixes of lengths 1..256 pass.")
+    # Check even the weaker coefficient 1/27000 on this particular grid.
+    check_signed_costs(v, k, s, 27000)
     print("  13 generators: scl(z) = 1/(65538 - 4^(1/3)); depths 0..64 pass.")
 
 
@@ -372,30 +405,43 @@ def check_field(d):
     if d == 3:
         check_cubic(rho, M, v, C)
         check_other_targets(rho, T, M, v, C)
-    # Two integral rows for s = rho/4. Here ||T/4 - sI||_1 < 1.
-    depth = 1
-    while 8*C*bound**depth >= 1:
-        depth += 1
+    # First passing depth in the printed family. Search using integers only.
+    old_depth = {2: 19, 3: 6, 4: 19, 5: 19, 6: 23}[d]
+    w = [1]*d
+    for depth in range(1, old_depth+1):
+        w = vm(w, M)
+        h = vm(w, T)
+        if all((C*y-1)**d <= 2*(C*x)**d <= (C*y+1)**d for x, y in zip(w, h)):
+            break
+    else:
+        raise AssertionError("no passing weight rows")
+    k = [4*x for x in w]
     if TEX is not None:
         coeff_text = ", ".join(map(str, coeffs))
         row = f"{d} & {coeff_text} & {window} & {depth} & {3*d+4} " + r"\\"
         check(TEX.splitlines().count(row) == 1, "table row differs from main.tex")
-    e = vm([1]*d, power(M, depth))
-    k, h = [4*x for x in e], vm(e, T)
     s = rho/4
     E = criterion(v, s, k, h, C)
     check(E < 4*bound**depth, "prescription estimate")
     check((4*s)**d == 2, "radical prescription")
     if d == 3:
         if TEX is not None:
-            for name, row in [("k", k), ("h", h)]:
-                entry = name + "&=(" + ", ".join(map(str, row)) + ")"
-                check(TEX.count(entry) == 1, "printed cubic row " + name)
-        check(depth == 6, "cubic calibration power")
+            entry = r"w=\one M^3,\qquad k=4w,\qquad h=wT"
+            check(TEX.count(entry) == 1, "factored cubic rows")
+        check(depth == 3 and w == [13487761, 10705243, 8496757], "cubic power")
+        check_depths(M, v, k, h, s, E)
+    # Keep the larger examples as independent regression checks.
+    conservative = 12*(8*max(map(sum, zip(*M)))+2)
+    check(8*conservative*bound**old_depth < 1, "conservative exponent")
+    e = vm([1]*d, power(M, old_depth))
+    k, h = [4*x for x in e], vm(e, T)
+    E = criterion(v, s, k, h, C)
+    check(E < 4*bound**old_depth and 2*E*conservative < 1, "large rows")
+    if d == 3:
         check(k == [567417103045924, 450359253139924, 357450376098964], "cubic k")
         check(h == [178725188049482, 141854275761481, 112589813284981], "cubic h")
         check_depths(M, v, k, h, s, E)
-    print("  scl(z) = 2^(1/%d)/4: strict criterion passes at r=%d." % (d, depth))
+    print("  2^(1/%d)/4: first passing r=%d, also checked r=%d." % (d, depth, old_depth))
 
 
 def check_rational_search():
@@ -604,13 +650,13 @@ def quadratic_arithmetic(matrix):
     check(positive(qsub(upper, lower)), "larger absolute column sum")
     check(qmul(qsub(root, 40), qadd(diag, upper)) == pair(F(1, 2)),
           "transverse norm equals one half")
-    ends = 2 * max(len(A), len(B)) * 2
+    ends = 2 * max(len(A), len(B))
     factor_bound = 2 * ends
     block_bound = factor_bound + 2
-    defect = 4 * 3
+    defect = 2
     penalty = defect * block_bound
     check(
-        (ends, factor_bound, block_bound, penalty) == (324, 648, 650, 7800),
+        (ends, factor_bound, block_bound, penalty) == (162, 324, 326, 652),
         "discrepancy estimates",
     )
     slope = F(1, P) - F(1, R)
@@ -635,6 +681,19 @@ def quadratic_arithmetic(matrix):
 def quadratic_covers(matrix, rho, lam, alpha, value):
     check(gcd(P, R) == 1 and D == 14280, "connected cyclic cover")
     check(D // gcd(D, R) == P and D // gcd(D, P) == R, "orders of residues")
+    previous = 0
+    for _, (a, b) in prefix_counts((A, B), matrix):
+        length = a + b
+        exponent = D*length//P
+        check(exponent-previous in (120*79, 120*80), "quadratic prefix gaps")
+        previous = exponent
+        ext = gcd(-a*R-b*P, D)
+        cost = D*(length+1) + a*R + b*P
+        check((cost+ext) % 2 == 0, "prefix genus parity")
+        excess = qsub((cost+ext)//2, qmul(exponent, value))
+        check(positive(excess) and positive(qsub(162, qmul(qsub(excess, D), qadd(1, rho)))),
+              "quadratic prefix bound")
+    print("Quadratic prefix covers of lengths 1..256 pass.")
     # The following finite depth tests supplement the all-depth proof.
     a, b = 1, 0
     power = pair(1)
@@ -687,7 +746,7 @@ def main():
     quadratic_covers(matrix, *quadratic_arithmetic(matrix))
     print("Quadratic value: (14440 - sqrt(1640))/240.")
     if TEX is not None:
-        print("All five printed words, five parameter rows and two weight rows agree.")
+        print("All five printed words, five parameter rows and factored cubic rows agree.")
     print("PASS: all finite checks. General proofs are in the manuscript.")
 
 
