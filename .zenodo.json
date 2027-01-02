@@ -1,9 +1,12 @@
 {
   "title": "Prescribing Algebraic Stable Commutator Length in Torsion-Free Word-Hyperbolic Groups",
+  "version": "1.3.1",
+  "publication_date": "2026-12-29",
+  "language": "eng",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-29",
-  "version": "1.3.0",
+  "access_right": "open",
+  "license": "cc-by-4.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,21 +17,34 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For each positive real algebraic number s of degree e, a torsion-free word-hyperbolic group on two generators has a generator z in its commutator subgroup with stable commutator length s and commutator length ⌈s + 1/2⌉. Both the generator count and the commutator length are minimal. The construction uses e + 1 relators for a named generator or e for a word. Finite lists of nonnegative real algebraic numbers occur simultaneously. For each algebraic s ≥ 3/4 the group can also realize distinct values tending to s from below.\n\nThe revised argument identifies a rational supporting hyperplane at the substitution frequency and uses prefixes of the infinite fixed word to bound the excess of the commutator length of the m-th power over ms independently of m. Exponents attaining the universal integer lower bound have bounded gaps. Closing the surfaces realizes every positive real algebraic number as the dual simplicial norm of an integral degree-two cohomology class in this class of groups.",
-  "related_identifiers": [
-    {
-      "identifier": "https://github.com/zxcipo753/irrational-stable-commutator-length-word-hyperbolic-group",
-      "scheme": "url",
-      "relation": "isSupplementTo",
-      "resource_type": "software"
-    }
-  ],
-  "license": "cc-by-4.0",
   "contributors": [
     {
       "name": "Peng, Qian",
       "orcid": "0009-0009-2486-2485",
       "type": "ContactPerson"
+    }
+  ],
+  "notes": "Qian Peng is the sole corresponding author (qianpeng@student.unimelb.edu.au).",
+  "description": "First released on 2026-12-29 (v1.0.0 DOI: 10.5281/zenodo.25751964) under the title \"Irrational Stable Commutator Length in a Torsion-Free Word-Hyperbolic Group\", and expanded in v1.2.0 (DOI: 10.5281/zenodo.25777236) under the present title. Relative to archived v1.2.0, GitHub v1.3.0 (2026-12-30) introduced sharper discrepancy estimates, effective uniform bounds on commutator-length excess and bounded-gap results in Theorem 1, a rational supporting-hyperplane corollary (Corollary 3.2), strengthened surface-preserving embeddings, a dual simplicial-norm realization corollary (Corollary 6.2), and expanded finite verification. Version 1.3.1 (2027-01-02) incorporates these advances into the Zenodo archive and adds expository, bibliographic, and packaging revisions without changing the numbered mathematical statements of GitHub v1.3.0. The concept DOI 10.5281/zenodo.25751962 identifies the work across versions.\n\nFor each positive real algebraic number s of degree e, a torsion-free word-hyperbolic group on two generators has a generator z in its commutator subgroup with stable commutator length s and commutator length ⌈s + 1/2⌉. Both the generator count and the commutator length are minimal. The construction uses e + 1 relators for a named generator or e for a word. Finite lists of nonnegative real algebraic numbers occur simultaneously. For each algebraic s ≥ 3/4 the group can also realize distinct values tending to s from below.\n\nThe proof identifies a rational supporting hyperplane at the substitution frequency and uses prefixes of the infinite fixed word to bound the excess of the commutator length of the m-th power over ms independently of m. Exponents attaining the universal integer lower bound have bounded gaps. Closing the surfaces realizes every positive real algebraic number as the dual simplicial norm of an integral degree-two cohomology class in this class of groups.",
+  "keywords": [
+    "stable commutator length",
+    "word-hyperbolic groups",
+    "Calegari rationality conjecture",
+    "Kourovka Notebook",
+    "simplicial norm",
+    "geometric group theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/irrational-stable-commutator-length-word-hyperbolic-group",
+      "scheme": "url",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25777236",
+      "scheme": "doi",
+      "relation": "isNewVersionOf"
     }
   ]
 }

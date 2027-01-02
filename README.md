@@ -1,12 +1,12 @@
 # Prescribing Algebraic Stable Commutator Length in Torsion-Free Word-Hyperbolic Groups
 
-Qian Peng and Peiwei Wu · December 29, 2026
+Qian Peng and Peiwei Wu · First released on December 29, 2026
 
-[Archived paper and code, 1.2.0](https://doi.org/10.5281/zenodo.25777236) · [All archived versions](https://doi.org/10.5281/zenodo.25751962)
+**Version 1.3.1** · [Manuscript](main.pdf) · [Source](main.tex) · [Finite checks](verify.py) · [Concept DOI for all archived versions](https://doi.org/10.5281/zenodo.25751962)
 
-This is the source revision for 1.3.0. The archived PDF belongs to 1.2.0. The revised manuscript and its bibliography are contained in [main.tex](main.tex).
+The concept DOI `10.5281/zenodo.25751962` identifies the work across versions. Cite this revision by its title and version. Relative to Zenodo v1.2.0 (10.5281/zenodo.25777236), GitHub v1.3.0 (December 30, 2026) introduced sharper discrepancy estimates, effective uniform excess and bounded-gap bounds in Theorem 1, Corollary 3.2, strengthened surface-preserving embeddings, Corollary 6.2, and expanded finite verification. Version 1.3.1 (January 2, 2027) brings those advances into the Zenodo archive together with expository, bibliographic, and packaging revisions while preserving the numbered mathematical statements and `verify.py` of GitHub v1.3.0.
 
-[Exact finite checks](verify.py) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS.txt)
+[Citation](CITATION.cff) · [Checksums](SHA256SUMS.txt) · [CC BY 4.0](LICENSE)
 
 ## Results
 
@@ -37,23 +37,32 @@ The verifier uses the Python 3.8+ standard library. Run these commands in this d
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-python3 -B -W error verify.py
+python3 -I -B -W error verify.py
 ~~~
 
-The verifier can also run on its own. With the source present it compares the five printed substitution words, five parameter rows and the factored cubic choice of weights with its data.
+When run beside [main.tex](main.tex), the script compares five substitution words, five table rows and the factored cubic weights with the source. It can also run independently, in which case it skips these comparisons.
 
-| Example | Scope of finite checks |
+| Data | What the script checks |
 | --- | --- |
-| Degrees two through six | Exact field arithmetic, enclosures, projections, contraction, words, overlaps, weights and odd covers. The first passing positive powers for the specified integer test are 3, 3, 5, 7, 7. The larger powers 19, 6, 19, 19, 23 are checked separately. |
-| Cubic field | Five targets through depth 64, the integer threshold for the genus-one test, both factorizations for the radical target, prefix lengths 1–256 and 3,993 signed numerical comparisons |
-| Rational field | Rejected and accepted candidates, a concrete substitution and the half-integer endpoints $1/2,3/2,5/2$ |
-| Accumulation | Word balance, reduction, parameter hypotheses and substitution in Calegari's formulas for $3\le n\le128$ |
-| Quadratic example | 55,611 pairs of signed cyclic starts in the ascending extension, integral homology, quadratic identities, dual coefficients, covers through depth 64 and prefix covers for lengths 1–256 |
+| Degrees two through six | Exact field arithmetic and enclosures, projections, contraction, word counts, internal windows, overlaps, weights and odd covers. The first passing positive powers in the integer test are 3, 3, 5, 7, 7. The larger powers 19, 6, 19, 19, 23 are checked separately. |
+| Quadratic example | All 55,611 pairs of signed cyclic starts in the ascending extension, integral homology, field identities and dual coefficients. At depths 1–64 the script checks covering degrees, residues, costs, parity and the upper estimate. |
+| Cubic examples | The genus-one threshold and the degree, discrepancy, cost and error estimates at depths 0–64 for six choices of weights. The five targets are $1/(65538-\sqrt[3]{4})$, $63/50-\rho$, $3-\rho$, $7/3$ and $\rho/4$, where $\rho=\sqrt[3]{2}$. The last uses both $r=3$ and $r=6$. |
+| Prefixes of lengths 1–256 | In the quadratic example the script checks suffix counts, exponent gaps, cover parity and the genus bound. In the cubic example with $N=65536$ it checks suffix counts, positive degree increments and the rounding estimate. These are the only two prefix tests. |
+| Signed cubic grid | For $N=65536$ the script checks 3,993 numerical inequalities with $u_i$ from $-5$ to $5$ and $\ell_0$ in $\{-1,0,1\}$. It uses the weaker discrepancy coefficient $1/27000$ in place of $1/2252$. The test makes no assumption that those data occur on a surface. |
+| Rational examples | Rejected and accepted substitution candidates and the half-integer endpoints $1/2,3/2,5/2$. |
+| Rank-four family | For $3\le n\le128$, word balance, reduction, the parameter hypotheses and substitution into Calegari's formulas. |
 
-The general proofs are mathematical arguments in the article. The script checks finite data for the examples. It does not minimize over arbitrary surfaces or independently compute free-group stable commutator length. This distribution includes no formal proof archive.
+The general arguments, including the lower bound for arbitrary surfaces and the four-turn formula, are in the paper. The script does not minimize genus or independently compute stable commutator length in free groups.
 
-## Title history
+## Archived versions
 
-The former title was *Irrational Stable Commutator Length in a Torsion-Free Word-Hyperbolic Group*.
+- [v1.0.0 · 10.5281/zenodo.25751964](https://doi.org/10.5281/zenodo.25751964) first appeared on December 29, 2026 under the title *Irrational Stable Commutator Length in a Torsion-Free Word-Hyperbolic Group*.
+- [v1.2.0 · 10.5281/zenodo.25777236](https://doi.org/10.5281/zenodo.25777236) is the earlier deposit under the present title.
+
+The paper, source and verification script are distributed under [Creative Commons Attribution 4.0 International](LICENSE).
 
 [Repository](https://github.com/zxcipo753/irrational-stable-commutator-length-word-hyperbolic-group) · Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+
+## AI Disclosure
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
